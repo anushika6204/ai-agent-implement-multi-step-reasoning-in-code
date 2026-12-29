@@ -1,5 +1,6 @@
 """Minimal HTTP adapter for hosting the existing synthetic demo on Render."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
 import json
 import os
 
@@ -20,14 +21,20 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(body)
+        if body:
+            self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/healthz":
+        # Ignore query strings and tolerate optional trailing slashes.
+        path = urlsplit(self.path).path.rstrip("/") or "/"
+
+        if path == "/favicon.ico":
+            return self._send(204, b"", "image/x-icon")
+        if path == "/healthz":
             return self._send(200, {"status": "ok"})
-        if self.path in ("/", "/api/demo"):
+        if path in ("/", "/api", "/api/demo"):
             normal, unresolved = run_troubleshooting()
-            if self.path == "/":
+            if path in ("/", "/api"):
                 page = (
                     "<!doctype html><html><head><meta charset='utf-8'>"
                     "<meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -42,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
                 "normal": serialize(normal),
                 "unresolved": serialize(unresolved),
             })
-        return self._send(404, {"error": "not_found"})
+        return self._send(404, {"error": "not_found", "path": path})
 
     def log_message(self, fmt, *args):
         # Avoid logging request payloads or application context.
