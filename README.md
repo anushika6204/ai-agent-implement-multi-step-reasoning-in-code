@@ -102,3 +102,14 @@ Run `python examples/run_demo.py`, inspect the correlation IDs and statuses, the
 ## Recovery
 
 Do not silently continue after rejection. Correct the source input or obtain new independent evidence, create a fresh request/state version, and rerun within the configured budgets. For timeout, stop and request operator review rather than retrying automatically.
+
+
+## Optional Render hosting adapter
+
+The assessment engine remains a deterministic Python package. `web_app.py` is a minimal standard-library HTTP adapter for hosting its existing synthetic demo; it does not alter the reasoning rules or accept arbitrary user-supplied claims.
+
+- `GET /`: demo landing page.
+- `GET /api/demo`: normal and unresolved synthetic run results as JSON.
+- `GET /healthz`: health check.
+
+For Render, use a Python web service with build command `pip install .`, start command `python web_app.py`, and health check path `/healthz`. The adapter binds to `0.0.0.0` and the Render-provided `PORT`.
