@@ -1,0 +1,55 @@
+{
+  "correlation_id": "corr-normal-001",
+  "status": "complete",
+  "trace": [
+    {
+      "step_id": "symptom",
+      "status": "verified",
+      "evidence_ids": [
+        "E-SYM-01"
+      ],
+      "decision": "verified_from_independent_evidence"
+    },
+    {
+      "step_id": "hypothesis",
+      "status": "verified",
+      "evidence_ids": [
+        "E-HYP-01"
+      ],
+      "decision": "verified_from_independent_evidence"
+    },
+    {
+      "step_id": "check",
+      "status": "verified",
+      "evidence_ids": [
+        "E-CHK-01"
+      ],
+      "decision": "verified_from_independent_evidence"
+    },
+    {
+      "step_id": "recommendation",
+      "status": "verified",
+      "evidence_ids": [
+        "E-REC-01"
+      ],
+      "decision": "verified_from_independent_evidence"
+    }
+  ],
+  "verified": [
+    "check",
+    "hypothesis",
+    "recommendation",
+    "symptom"
+  ],
+  "failed_step": null,
+  "next_action": "present_verified_recommendation",
+  "metrics": {
+    "steps_seen": 4,
+    "verified_steps": 4,
+    "tool_calls": 4,
+    "cost_units": 4,
+    "elapsed_ms": 0.047,
+    "output_chars": 120,
+    "state_version": 4
+  }
+}\n

@@ -1,0 +1,117 @@
+Command: python -m pytest -q
+Exit code: 0
+[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                        [100%][0m
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+Command: python examples/run_demo.py
+Exit code: 0
+{
+  "normal": {
+    "correlation_id": "corr-normal-001",
+    "status": "complete",
+    "trace": [
+      {
+        "step_id": "symptom",
+        "status": "verified",
+        "evidence_ids": [
+          "E-SYM-01"
+        ],
+        "decision": "verified_from_independent_evidence"
+      },
+      {
+        "step_id": "hypothesis",
+        "status": "verified",
+        "evidence_ids": [
+          "E-HYP-01"
+        ],
+        "decision": "verified_from_independent_evidence"
+      },
+      {
+        "step_id": "check",
+        "status": "verified",
+        "evidence_ids": [
+          "E-CHK-01"
+        ],
+        "decision": "verified_from_independent_evidence"
+      },
+      {
+        "step_id": "recommendation",
+        "status": "verified",
+        "evidence_ids": [
+          "E-REC-01"
+        ],
+        "decision": "verified_from_independent_evidence"
+      }
+    ],
+    "verified": [
+      "check",
+      "hypothesis",
+      "recommendation",
+      "symptom"
+    ],
+    "failed_step": null,
+    "next_action": "present_verified_recommendation",
+    "metrics": {
+      "steps_seen": 4,
+      "verified_steps": 4,
+      "tool_calls": 4,
+      "cost_units": 4,
+      "elapsed_ms": 0.045,
+      "output_chars": 120,
+      "state_version": 4
+    }
+  },
+  "unresolved": {
+    "correlation_id": "corr-unresolved-001",
+    "status": "unverified",
+    "trace": [
+      {
+        "step_id": "symptom",
+        "status": "verified",
+        "evidence_ids": [
+          "E-SYM-01"
+        ],
+        "decision": "verified_from_independent_evidence"
+      },
+      {
+        "step_id": "hypothesis",
+        "status": "unverified",
+        "evidence_ids": [],
+        "decision": "independent_evidence_required"
+      }
+    ],
+    "verified": [
+      "symptom"
+    ],
+    "failed_step": "hypothesis",
+    "next_action": "collect_independent_evidence",
+    "metrics": {
+      "steps_seen": 2,
+      "verified_steps": 1,
+      "tool_calls": 1,
+      "cost_units": 1,
+      "elapsed_ms": 0.017,
+      "output_chars": 22,
+      "state_version": 1
+    }
+  }
+}
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

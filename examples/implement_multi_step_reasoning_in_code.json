@@ -1,0 +1,39 @@
+{
+  "correlation_id": "corr-example-001",
+  "role": "operator",
+  "scope": "troubleshooting:read",
+  "owner": "synthetic-user",
+  "state_version": 0,
+  "steps": [
+    {
+      "step_id": "symptom",
+      "claim": "Power indicator is off",
+      "requires": [],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "source": "synthetic_sensor",
+          "summary": "Power indicator is off",
+          "independent": true,
+          "observed_at": 98
+        }
+      ]
+    },
+    {
+      "step_id": "hypothesis",
+      "claim": "Power supply is available",
+      "requires": [
+        "symptom"
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E2",
+          "source": "synthetic_test",
+          "summary": "Outlet voltage is in range",
+          "independent": true,
+          "observed_at": 99
+        }
+      ]
+    }
+  ]
+}

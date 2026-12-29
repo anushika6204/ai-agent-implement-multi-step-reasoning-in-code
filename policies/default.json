@@ -1,0 +1,15 @@
+{
+  "allowed_roles": [
+    "operator",
+    "reviewer"
+  ],
+  "required_scope": "troubleshooting:read",
+  "max_steps": 8,
+  "max_tool_calls": 8,
+  "max_output_chars": 6000,
+  "max_cost_units": 8,
+  "max_retries": 0,
+  "max_plan_revisions": 0,
+  "max_turns": 1,
+  "timeout_seconds": 2.0
+}

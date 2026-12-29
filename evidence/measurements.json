@@ -1,0 +1,14 @@
+{
+  "measurement_method": "Deterministic local demo counters; elapsed_ms is measured at runtime when demo is executed.",
+  "bounded_values": {
+    "max_steps": 8,
+    "max_tool_calls": 8,
+    "max_cost_units": 8,
+    "max_output_chars": 6000,
+    "max_retries": 0,
+    "max_plan_revisions": 0,
+    "max_turns": 1,
+    "timeout_seconds": 2.0
+  },
+  "note": "No provider cost or network latency is claimed; no live provider is used."
+}
